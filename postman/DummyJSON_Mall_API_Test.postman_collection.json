@@ -1,0 +1,536 @@
+{
+  "info": {
+    "_postman_id": "6f500736-fd2c-436b-9d5c-9b33bdc6bf2b",
+    "name": "My Collection",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53506061",
+    "_collection_link": "https://go.postman.co/collection/53506061-6f500736-fd2c-436b-9d5c-9b33bdc6bf2b?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "API-01 测试服务是否可用",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"status 字段为 ok\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.status).to.eql(\"ok\");",
+              "});",
+              "",
+              "pm.test(\"method 字段为 GET\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.method).to.eql(\"GET\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "packages": {},
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/test",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "test"
+          ]
+        },
+        "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+      },
+      "response": []
+    },
+    {
+      "name": "Post data",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Successful POST request\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "});",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n\t\"name\": \"Add your name in the body\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "postman-echo.com/post",
+          "host": [
+            "postman-echo",
+            "com"
+          ],
+          "path": [
+            "post"
+          ]
+        },
+        "description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+      },
+      "response": []
+    },
+    {
+      "name": "API-02 获取商品列表",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码为 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"响应体包含 products 字段\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"products\");",
+              "});",
+              "",
+              "pm.test(\"products 是数组\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.products).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"响应体包含 total、skip、limit 字段\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"total\");",
+              "    pm.expect(jsonData).to.have.property(\"skip\");",
+              "    pm.expect(jsonData).to.have.property(\"limit\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-03 获取商品详情",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"id 等于环境变量 product_id\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    const productId = Number(pm.environment.get(\"product_id\"));",
+              "    pm.expect(jsonData.id).to.eql(productId);",
+              "});",
+              "",
+              "pm.test(\"响应体包含 title 字段\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"title\");",
+              "});",
+              "",
+              "pm.test(\"响应体包含 price 字段\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"price\");",
+              "});",
+              "pm.test(\"响应体包含 category 字段\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"category\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products/{{product_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "{{product_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DEBUG-搜索接口验证",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://dummyjson.com/products/search?q=phone",
+          "protocol": "https",
+          "host": [
+            "dummyjson",
+            "com"
+          ],
+          "path": [
+            "products",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "phone"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-04 搜索商品",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"状态码为 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"响应体包含 products 字段\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"products\");",
+              "});",
+              "",
+              "pm.test(\"products 是数组\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.products).to.be.an(\"array\");",
+              "});",
+              "",
+              "pm.test(\"搜索结果 total 小于全部商品数量\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.total).to.be.below(194);",
+              "});",
+              "",
+              "pm.test(\"搜索 phone 返回结果数量为 23\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.total).to.eql(23);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products/search?q=phone",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "phone",
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-05 分页查询商品",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"响应体包含 products 字段\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"products\");",
+              "});",
+              "pm.test(\"products是数组\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.products).to.be.an(\"array\");",
+              "});",
+              "pm.test(\"limit,skip等于10\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.limit).to.eql(10);",
+              "    pm.expect(jsonData.skip).to.eql(10);",
+              "});",
+              "pm.test(\"products数量小于等于10\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.products.length).to.be.at.most(10);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/products?limit=10&skip=10",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10"
+            },
+            {
+              "key": "skip",
+              "value": "10"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-06 新增商品",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200 or 201\", function () {",
+              "    pm.expect([200, 201]).to.include(pm.response.code);",
+              "});",
+              "pm.test(\"响应体包含id字段\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"id\");",
+              "});",
+              "pm.test(\"price等于1999\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(Number(jsonData.price)).to.eql(1999);",
+              "});",
+              "pm.test(\"title等于 Test Phone\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.title).to.eql(\"Test Phone\");",
+              "});",
+              "pm.test(\"category等于 smartphones\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.category).to.eql(\"smartphones\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Test Phone\",\n  \"price\": 1999,\n  \"category\": \"smartphones\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/products/add",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "add"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-07 更新商品",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"id 等于环境变量 product_id\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    const productId = Number(pm.environment.get(\"product_id\"));",
+              "    pm.expect(jsonData.id).to.eql(productId);",
+              "});",
+              "pm.test(\"title等于Updated Phone\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.title).to.eql(\"Updated Phone\");",
+              "});",
+              "pm.test(\"price等于2999\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.price).to.eql(2999);",
+              "});",
+              "pm.test(\"响应体包含category字段\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.property(\"category\");",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Phone\",\n  \"price\": 2999\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/products/{{product_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "{{product_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API-08 删除商品",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"id 等于环境变量product_id\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    const productId = Number(pm.environment.get(\"product_id\"));",
+              "    pm.expect(jsonData.id).to.eql(productId);",
+              "});",
+              "pm.test(\"响应体包含 isDeleted 字段\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"isDeleted\");",
+              "});",
+              "pm.test(\"响应体包含 deletedOn 字段\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property(\"deletedOn\");",
+              "});",
+              "pm.test(\"isDeleted 等于true\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.isDeleted).to.eql(true);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{base_url}}/products/{{product_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "products",
+            "{{product_id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
