@@ -74,4 +74,36 @@ DummyJSON_Mall/
 
 后续可继续扩展 Newman 命令行执行，并结合 Allure 生成接口测试报告。
 
----
+## 八、Newman 命令行执行
+
+本项目支持通过 Newman 在命令行执行 Postman Collection。
+
+执行命令：
+
+```bash
+newman run postman/DummyJSON_Mall_API_Test.postman_collection.json \
+-e postman/DummyJSON-Test.postman_environment.json
+```
+
+执行结果：
+执行接口数：8
+断言总数：37
+失败数：0
+执行结果：通过
+
+## 九、Allure 报告生成
+本项目已接入 Newman Allure Reporter，可通过 Newman 执行接口集合并生成 Allure 测试报告。
+执行命令：
+```bash
+newman run postman/DummyJSON_Mall_API_Test.postman_collection.json \
+-e postman/DummyJSON-Test.postman_environment.json \
+-r cli,allure \
+--reporter-allure-export allure-results
+```
+打开报告：
+```bash
+allure serve allure-results
+```
+报告结果：
+测试用例数：8
+通过率：100%
